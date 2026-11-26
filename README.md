@@ -111,7 +111,11 @@ python server/server.py      # then open http://localhost:8000
 
 The page has a code editor with a C / C++ / Java switch, Open and Save buttons, a Strict option and an Examples menu (valid and error programs for each language). Output tabs show **Tokens · AST · Symbol Table · Semantic · TAC · Output · Errors**. **Output** shows what the program prints when it runs, or the runtime error that stopped it. Clicking an error jumps to its line. `Ctrl+Enter` compiles. A light/dark theme toggle is included.
 
-The server uses only the Python standard library. Its API is `POST /api/compile` with `{language, source, phase, strict}`, and it returns `{output, errors, exitCode}`. A `Dockerfile` is included for hosting. It listens on `$PORT`.
+The server uses only the Python standard library. Its API is `POST /api/compile` with `{language, source, phase, strict}`, and it returns `{output, errors, exitCode}`.
+
+### Deploying on Render
+
+The repository includes a `Dockerfile` and a Render Blueprint (`render.yaml`). The Docker build compiles the three compilers and runs the whole test suite, so a deploy only goes live if every test passes. In the Render dashboard choose **New → Blueprint**, pick this repository, and apply it. Render then builds the image and serves the web UI on `$PORT`, and redeploys on every push to `main`.
 
 ## Project layout
 

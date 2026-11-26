@@ -1,0 +1,11 @@
+# Render Blueprint: deploys the web UI from the Dockerfile.
+# Render dashboard → New → Blueprint → pick this repository.
+services:
+  - type: web
+    name: tactician
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/examples
+    autoDeploy: true

@@ -93,6 +93,8 @@ void yyerror(const char *message);
 %token T_LPAREN "("
 %token T_RPAREN ")"
 %token T_SEMICOLON ";"
+/* Naming token 0 makes Bison 2 and Bison 3 both report "end of file". */
+%token T_END 0 "end of file"
 %token T_RETURN "return"
 %token T_MAIN "main"
 %token T_VOID "void"

@@ -11,10 +11,10 @@ RUN apt-get update \
 WORKDIR /app
 COPY Makefile ./
 COPY src ./src
-# Tests are run locally with `make test`. Debian ships Bison 3, which words the
-# end-of-input message as "end of file" instead of Bison 2's "$end", so two
-# expected-output files would differ inside this image.
-RUN make
+COPY tests ./tests
+# Build the three compilers and run the whole test suite: a deploy only goes
+# live if every test passes. Test output is removed afterwards.
+RUN make && make test && rm -rf build/test-output build/obj build/c build/cpp build/java
 
 COPY server ./server
 COPY frontend ./frontend
