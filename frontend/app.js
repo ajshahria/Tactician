@@ -454,6 +454,25 @@
     output.innerHTML = `<pre>${render ? render(text) : escapeHtml(text)}</pre>`;
   }
 
+  // ---- click ripple ---------------------------------------------------------
+
+  // A short ripple from the pointer position gives every button tactile
+  // feedback. Skipped for keyboard presses and when reduced motion is asked for.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.addEventListener("pointerdown", (event) => {
+    const button = event.target.closest("button");
+    if (!button || button.disabled || reduceMotion.matches || event.button !== 0) return;
+    const rect = button.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement("span");
+    ripple.className = "ripple";
+    ripple.style.width = ripple.style.height = `${size}px`;
+    ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+    button.appendChild(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+  });
+
   // ---- start-up -------------------------------------------------------------
 
   async function init() {
